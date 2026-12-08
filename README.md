@@ -1,6 +1,6 @@
 # Gemma 4 coding-agent post-training
 
-**Research companion to “I taught a coding agent to make valid edits. It still got stuck.”** This case study asks whether teaching a coding agent to construct tool calls improves what it does after a tool responds. The repository contains research code, recorded measurements, and a CPU reproduction of the public analyses. The Hugging Face article link will be added after publication.
+**Research companion to “I taught a coding agent to make valid edits. It still got stuck.”** This case study asks whether teaching a coding agent to construct tool calls improves what it does after a tool responds. The repository contains research code, recorded measurements, and a CPU reproduction of the public analyses. The Substack article link will be added after publication.
 
 ## What happened
 
