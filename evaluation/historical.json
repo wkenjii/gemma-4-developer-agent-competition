@@ -1,0 +1,682 @@
+{
+  "rows": [
+    {
+      "pair": 1,
+      "arm": "baseline_7b",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 2
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 21,
+      "logged_calls": 27,
+      "charged_calls": 25,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 236308,
+      "completion_tokens": 6244
+    },
+    {
+      "pair": 1,
+      "arm": "experiment_8_v2",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 2
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 80,
+      "charged_calls": 28,
+      "non_edit_calls_with_edit_fields": 77,
+      "prompt_tokens": 681738,
+      "completion_tokens": 2105,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 506889,
+      "calls_after_first_submission": 51,
+      "submissions_after_first_ack": 51,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 51,
+      "immediate_identical_edit_after_missing_span": 1,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 1,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "empty_old_string",
+          "argument_relation": "both_empty",
+          "schema_valid": true,
+          "count": 29
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 581570,
+      "completion_tokens": 1753,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 413983,
+      "calls_after_first_submission": 50,
+      "submissions_after_first_ack": 49,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 49,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 2,
+      "arm": "baseline_7b",
+      "solved": true,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        },
+        {
+          "outcome": "missing_required_argument",
+          "argument_relation": "missing_or_non_string",
+          "schema_valid": false,
+          "count": 1
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": 13,
+      "logged_calls": 21,
+      "charged_calls": 17,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 196202,
+      "completion_tokens": 3730
+    },
+    {
+      "pair": 2,
+      "arm": "experiment_8_v2",
+      "solved": true,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 3,
+      "logged_calls": 80,
+      "charged_calls": 4,
+      "non_edit_calls_with_edit_fields": 75,
+      "prompt_tokens": 728215,
+      "completion_tokens": 1384,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 701062,
+      "calls_after_first_submission": 75,
+      "submissions_after_first_ack": 74,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 74,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 2,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 65
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 15
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 240,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 80,
+      "prompt_tokens": 761058,
+      "completion_tokens": 11684,
+      "model_turns": 80,
+      "multi_call_turns": 80,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 769357,
+      "calls_after_first_submission": 237,
+      "submissions_after_first_ack": 79,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 79,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 15
+    },
+    {
+      "pair": 3,
+      "arm": "baseline_7b",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 25,
+      "logged_calls": 29,
+      "charged_calls": 28,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 279510,
+      "completion_tokens": 11772
+    },
+    {
+      "pair": 3,
+      "arm": "experiment_8_v2",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 6
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 2,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 791169,
+      "completion_tokens": 4058,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 775687,
+      "calls_after_first_submission": 75,
+      "submissions_after_first_ack": 26,
+      "applied_edits_after_first_ack": 4,
+      "same_size_successful_submissions_after_first_ack": 0,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 3,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 50
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 29
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 82,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 652743,
+      "completion_tokens": 8809,
+      "model_turns": 80,
+      "multi_call_turns": 1,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 658255,
+      "calls_after_first_submission": 79,
+      "submissions_after_first_ack": 1,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 1,
+      "immediate_identical_edit_after_missing_span": 27,
+      "same_request_followups_after_missing_span": 1
+    },
+    {
+      "pair": 4,
+      "arm": "baseline_7b",
+      "solved": false,
+      "outcomes": [],
+      "first_edit_applied": null,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 9,
+      "charged_calls": 9,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 87817,
+      "completion_tokens": 14535
+    },
+    {
+      "pair": 4,
+      "arm": "experiment_8_v2",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 2
+        },
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "equal_nonempty",
+          "schema_valid": true,
+          "count": 24
+        },
+        {
+          "outcome": "identical_old_new",
+          "argument_relation": "equal_nonempty",
+          "schema_valid": true,
+          "count": 26
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 2,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 28,
+      "prompt_tokens": 634852,
+      "completion_tokens": 9107,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 619888,
+      "calls_after_first_submission": 75,
+      "submissions_after_first_ack": 25,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 25,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 4,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 3
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 2,
+      "logged_calls": 80,
+      "charged_calls": 5,
+      "non_edit_calls_with_edit_fields": 76,
+      "prompt_tokens": 606179,
+      "completion_tokens": 1574,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 578378,
+      "calls_after_first_submission": 74,
+      "submissions_after_first_ack": 73,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 73,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 5,
+      "arm": "baseline_7b",
+      "solved": true,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 2
+        },
+        {
+          "outcome": "missing_required_argument",
+          "argument_relation": "missing_or_non_string",
+          "schema_valid": false,
+          "count": 6
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 5,
+      "logged_calls": 27,
+      "charged_calls": 18,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 293988,
+      "completion_tokens": 4134
+    },
+    {
+      "pair": 5,
+      "arm": "experiment_8_v2",
+      "solved": true,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 3
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 4,
+      "logged_calls": 80,
+      "charged_calls": 11,
+      "non_edit_calls_with_edit_fields": 68,
+      "prompt_tokens": 771920,
+      "completion_tokens": 1710,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 675298,
+      "calls_after_first_submission": 68,
+      "submissions_after_first_ack": 67,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 67,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 5,
+      "arm": "experiment_9",
+      "solved": true,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        },
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 12
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 28
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": 3,
+      "logged_calls": 82,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 756306,
+      "completion_tokens": 5623,
+      "model_turns": 80,
+      "multi_call_turns": 1,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 758456,
+      "calls_after_first_submission": 79,
+      "submissions_after_first_ack": 39,
+      "applied_edits_after_first_ack": 1,
+      "same_size_successful_submissions_after_first_ack": 0,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 1
+    },
+    {
+      "pair": 6,
+      "arm": "baseline_7b",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 3
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 8
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 7,
+      "logged_calls": 24,
+      "charged_calls": 23,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 195714,
+      "completion_tokens": 7242
+    },
+    {
+      "pair": 6,
+      "arm": "experiment_8_v2",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "ambiguous_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        },
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 5
+        },
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "equal_nonempty",
+          "schema_valid": true,
+          "count": 16
+        },
+        {
+          "outcome": "identical_old_new",
+          "argument_relation": "equal_nonempty",
+          "schema_valid": true,
+          "count": 21
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 2,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 680320,
+      "completion_tokens": 5518,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 632129,
+      "calls_after_first_submission": 71,
+      "submissions_after_first_ack": 16,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 16,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 6,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "ambiguous_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        },
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 4
+        },
+        {
+          "outcome": "budget_exhausted",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 24
+        },
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 23
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 2,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 2,
+      "prompt_tokens": 815612,
+      "completion_tokens": 4857,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 758622,
+      "calls_after_first_submission": 70,
+      "submissions_after_first_ack": 25,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 25,
+      "immediate_identical_edit_after_missing_span": 16,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 7,
+      "arm": "baseline_7b",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "missing_required_argument",
+          "argument_relation": "missing_or_non_string",
+          "schema_valid": false,
+          "count": 2
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 34,
+      "charged_calls": 28,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 324101,
+      "completion_tokens": 7709
+    },
+    {
+      "pair": 7,
+      "arm": "experiment_8_v2",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "applied",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 1
+        }
+      ],
+      "first_edit_applied": true,
+      "prior_calls_to_source_modification": 5,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 1,
+      "prompt_tokens": 761800,
+      "completion_tokens": 1765,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": true,
+      "tokens_after_first_submission": 734403,
+      "calls_after_first_submission": 73,
+      "submissions_after_first_ack": 36,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 36,
+      "immediate_identical_edit_after_missing_span": 0,
+      "same_request_followups_after_missing_span": 0
+    },
+    {
+      "pair": 7,
+      "arm": "experiment_9",
+      "solved": false,
+      "outcomes": [
+        {
+          "outcome": "missing_span",
+          "argument_relation": "different",
+          "schema_valid": true,
+          "count": 29
+        }
+      ],
+      "first_edit_applied": false,
+      "prior_calls_to_source_modification": null,
+      "logged_calls": 80,
+      "charged_calls": 30,
+      "non_edit_calls_with_edit_fields": 0,
+      "prompt_tokens": 801486,
+      "completion_tokens": 7599,
+      "model_turns": 80,
+      "multi_call_turns": 0,
+      "later_tool_turns": 79,
+      "later_tool_turns_with_recorded_message": 0,
+      "first_submission_nonempty": false,
+      "tokens_after_first_submission": 560339,
+      "calls_after_first_submission": 49,
+      "submissions_after_first_ack": 49,
+      "applied_edits_after_first_ack": 0,
+      "same_size_successful_submissions_after_first_ack": 49,
+      "immediate_identical_edit_after_missing_span": 27,
+      "same_request_followups_after_missing_span": 0
+    }
+  ],
+  "sensitivity_omission_pair": 2
+}

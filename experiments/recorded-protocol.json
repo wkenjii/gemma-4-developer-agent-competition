@@ -1,0 +1,51 @@
+{
+  "purpose": "Observed historical settings for inspection. This file is not a runnable submission.",
+  "base_model": {
+    "name": "gemma-4-31b-it-qat-w4a16-ct",
+    "revision": 2,
+    "revision_evidence": ["7B trace model path", "V2 training receipt", "Experiment 9 training receipts", "fixed-context replay receipts"]
+  },
+  "historical_evaluation": {
+    "experiment_7b": {
+      "charged_calls": 28,
+      "time_minutes": 8,
+      "turns": 80,
+      "declared_temperature": 0.2,
+      "declared_top_p": 0.95,
+      "declared_max_output_tokens": 8192,
+      "declared_thinking_budget": 4096,
+      "declared_include_thoughts": true,
+      "configured_command_timeout_seconds": 240
+    },
+    "experiment_8_v2": {
+      "charged_calls": 30,
+      "time_minutes": 8,
+      "turns": 80,
+      "declared_temperature": 0.2,
+      "declared_top_p": 0.95,
+      "declared_max_output_tokens": 8192,
+      "declared_thinking_budget": 4096,
+      "declared_include_thoughts": true,
+      "configured_command_timeout_seconds": 240,
+      "recorded_adapter_alias": "main_lora"
+    },
+    "experiment_9": {
+      "prompt_charged_calls": 30,
+      "prompt_time_minutes": 8,
+      "prompt_turns": 80,
+      "recorded_adapter_alias": "main_lora",
+      "alias_to_served_weight_digest": null,
+      "matched_clean_evaluation_recorded": false
+    }
+  },
+  "fixed_context": {
+    "engine": "vLLM 0.19.1",
+    "decoding": "greedy",
+    "seed": 3407,
+    "output_token_cap": 512,
+    "returned_top_logprobs": 20,
+    "tool_opener_token_id": 48,
+    "fixtures": 4,
+    "continuations_per_fixture_per_arm": 1
+  }
+}

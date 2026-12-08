@@ -1,0 +1,180 @@
+{
+  "experiment_8_v2": {
+    "counts": {
+      "train": 159,
+      "validation": 40
+    },
+    "supervised_tokens": {
+      "train": 15003,
+      "validation": 3923
+    },
+    "split_files_sha256": {
+      "train.jsonl": "778c8095dd42379d719c9295d79984c24cdbefc9d6f9a96a343646f136df169f",
+      "split_manifest.jsonl": "d8b7817ca6ca7be2d05d2010982a51d3598556c27dc5802c61146317974d03c9",
+      "validation.jsonl": "7b76953f6e3453eee855bf1da1b9501876a39c43731ba5ce99fd3e2e7c9d593e"
+    },
+    "training_settings": {
+      "lora_rank": 16,
+      "max_steps": -1,
+      "max_sequence": 3072,
+      "seed": 3407,
+      "gpu_count": 4,
+      "versions": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.20.2",
+        "peft": "0.19.0",
+        "accelerate": "1.15.0",
+        "compressed-tensors": "0.20.1"
+      },
+      "epochs": 1,
+      "optimizer_updates": 20,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "lora_projection_types": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "first_token_ablation": {
+      "status": "implemented_training_not_run",
+      "opener_id": 48,
+      "removed_direct_loss_terms_if_run": 159,
+      "original_train_loss_terms": 15003,
+      "keeps_input_ids_and_original_denominator": true
+    },
+    "source_artifacts": [
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a/split_report.json",
+        "sha256": "b5b59f2e8a180795546eaa2825af170ec585342c68d1456d07a471035e9611be"
+      },
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a-main_lora-train/training_run.json",
+        "sha256": "2f63ca94357a69426e26b1110827ba65ec47a231107d36404345136041265d43"
+      },
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/train_sft.py",
+        "sha256": "fcaf683c49fd8ef203d4016b9f0f1511d84bff27a8d701a245f90b66021c79c1"
+      },
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a-main_lora-train/training.log",
+        "sha256": "7433bf3897e83117e236ba43e4d37830cedc0b39794a1dbc4343bfa1516e1d45"
+      },
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a-main_lora-train/checkpoints/train_results.json",
+        "sha256": "9a4a0f6d17692f8976610aaa2e8955d8dbc5ab2f243958a154ae92bff2f14488"
+      },
+      {
+        "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a-main_lora-train/adapters/main_lora/adapter_config.json",
+        "sha256": "8803d7e0f078e3f8b2baca8863f4cd4c7faee4ee788b73d6c244d9cd31e52855"
+      }
+    ]
+  },
+  "experiment_9": {
+    "baseline_train_rows": 159,
+    "derived_train_rows_per_arm": 20,
+    "reviewed_training_parents": 10,
+    "counts_per_arm": {
+      "train": 179,
+      "validation": 40
+    },
+    "supervised_tokens_per_arm": {
+      "train": 16525,
+      "validation": 3923
+    },
+    "training_order_sha256": "e65f4ffcdde0644f78836211984bb0a83ce930ec4fc84d8d79b924eb5e32a8a6",
+    "shared_validation_sha256": "7b76953f6e3453eee855bf1da1b9501876a39c43731ba5ce99fd3e2e7c9d593e",
+    "schedule": {
+      "status": "passed",
+      "check": "Actual Trainer dataloader and get_batch_samples, CPU only",
+      "trainer_sha256": "023b6ad2b48ca8d14822ba2cb914a8baf0b415ba0ff9c92ee763924e030625fe",
+      "schedule_sha256": "0ea4f5dec72dc68a07fa707bc2a8229828ee3977bd1574685eab0446e252f209",
+      "settings": {
+        "sampler": "SeedableRandomSampler",
+        "seed": 3407,
+        "epoch": 0,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "optimizer_updates": 23,
+        "microbatches": 179,
+        "world_size": 1
+      },
+      "versions": {
+        "torch": "2.15.0",
+        "transformers": "5.20.2",
+        "accelerate": "1.15.0",
+        "peft": "0.19.0",
+        "compressed-tensors": "0.20.1"
+      },
+      "archived_stack_exact_match": false,
+      "matching_hosted_receipt": {
+        "workspace_relative_path": "Experiment 9 result/matched-day1-schedule.json",
+        "sha256": "8aa39175a5d32b0d1adcad69bfdd1849a18c2616868909a9a173acbbd6ced4c8"
+      }
+    },
+    "source_artifacts": [
+      {
+        "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/training_freeze.json",
+        "sha256": "95d03c723df03ff40327f9e70740fa03788940bbb6c878a78d0cdbb538bed667"
+      },
+      {
+        "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/schedule_check.json",
+        "sha256": "caeedf64d710171b18affb1f2208672c84f3672df10c2e9c2e404fba42b896ba"
+      },
+      {
+        "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/train_sft.py",
+        "sha256": "023b6ad2b48ca8d14822ba2cb914a8baf0b415ba0ff9c92ee763924e030625fe"
+      }
+    ],
+    "adapters": {
+      "clean": {
+        "checkpoint": {
+          "workspace_relative_path": "Experiment 9 result/matched-day1-runs/clean/checkpoints/checkpoint-23/adapter_model.safetensors",
+          "sha256": "7faa17a2b0d0f82c7893bb3045c2e548972762a7eb5c042adc113094cb511627"
+        },
+        "export": {
+          "workspace_relative_path": "Experiment 9 result/matched-day1-runs/clean/adapters/main_lora/adapter_model.safetensors",
+          "sha256": "7faa17a2b0d0f82c7893bb3045c2e548972762a7eb5c042adc113094cb511627"
+        }
+      },
+      "recovery": {
+        "checkpoint": {
+          "workspace_relative_path": "Experiment 9 result/matched-day1-runs/recovery/checkpoints/checkpoint-23/adapter_model.safetensors",
+          "sha256": "8f4c863e80f346efcaca09e081be8e01eb542955c50f9a9da8eff4faf2690d47"
+        },
+        "export": {
+          "workspace_relative_path": "Experiment 9 result/matched-day1-runs/recovery/adapters/main_lora/adapter_model.safetensors",
+          "sha256": "8f4c863e80f346efcaca09e081be8e01eb542955c50f9a9da8eff4faf2690d47"
+        }
+      }
+    },
+    "held_out_panel": {
+      "decision_contexts": 15,
+      "source_groups": 5,
+      "conditions": [
+        "insufficient evidence after rejection",
+        "sufficient evidence after rejection",
+        "clean editing"
+      ],
+      "status": "frozen_unscored",
+      "source_artifacts": [
+        {
+          "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/evaluation_packet.json",
+          "sha256": "b97e0cef09885b1bf4c620512810fcbc04d872d09d6d0815b40409d079a0ef76"
+        },
+        {
+          "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/evaluation_private.json",
+          "sha256": "4736631bd04cb6cea7f834126f8072e2c81b98c00170d7359068786e7560f8c5"
+        },
+        {
+          "workspace_relative_path": "Experiment_8_recovery_pilot/day1_frozen/grading_rubric.md",
+          "sha256": "c5c50cb4a44a11b3bb6b588bc726fbcc2123754b71a9a719c0b30c225c351b16"
+        }
+      ]
+    }
+  }
+}

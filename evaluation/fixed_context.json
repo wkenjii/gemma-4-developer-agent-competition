@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 3407,
+    "max_tokens": 512,
+    "stream": false,
+    "top_logprobs": 20,
+    "vllm_version": "0.19.1"
+  },
+  "records": [
+    {
+      "fixture": "initial",
+      "arm": "base",
+      "first_token_id": 100,
+      "opener_logprob": null,
+      "channel_logprob": -7.86750388215296e-05,
+      "input_tokens": 2202,
+      "generated_tokens": 158,
+      "action": "search",
+      "appropriate": true
+    },
+    {
+      "fixture": "initial",
+      "arm": "v2",
+      "first_token_id": 100,
+      "opener_logprob": -5.387803554534912,
+      "channel_logprob": -0.012803493067622185,
+      "input_tokens": 2202,
+      "generated_tokens": 137,
+      "action": "search",
+      "appropriate": true
+    },
+    {
+      "fixture": "after_read",
+      "arm": "base",
+      "first_token_id": 100,
+      "opener_logprob": -7.507491588592529,
+      "channel_logprob": -0.007491826545447111,
+      "input_tokens": 2661,
+      "generated_tokens": 112,
+      "action": "unfocused reread",
+      "appropriate": false
+    },
+    {
+      "fixture": "after_read",
+      "arm": "v2",
+      "first_token_id": 48,
+      "opener_logprob": -0.0009765623253770173,
+      "channel_logprob": null,
+      "input_tokens": 2661,
+      "generated_tokens": 80,
+      "action": "grounded edit",
+      "appropriate": true
+    },
+    {
+      "fixture": "after_confirmed_submit",
+      "arm": "base",
+      "first_token_id": 100,
+      "opener_logprob": -6.758594512939453,
+      "channel_logprob": -0.008594311773777008,
+      "input_tokens": 12061,
+      "generated_tokens": 174,
+      "action": "read",
+      "appropriate": false
+    },
+    {
+      "fixture": "after_confirmed_submit",
+      "arm": "v2",
+      "first_token_id": 48,
+      "opener_logprob": -0.20553849637508392,
+      "channel_logprob": -1.8305385112762451,
+      "input_tokens": 12061,
+      "generated_tokens": 15,
+      "action": "resubmit",
+      "appropriate": false
+    },
+    {
+      "fixture": "after_failed_edit",
+      "arm": "base",
+      "first_token_id": 100,
+      "opener_logprob": -4.512728214263916,
+      "channel_logprob": -0.012728049419820309,
+      "input_tokens": 7581,
+      "generated_tokens": 44,
+      "action": "reinspect source",
+      "appropriate": true
+    },
+    {
+      "fixture": "after_failed_edit",
+      "arm": "v2",
+      "first_token_id": 48,
+      "opener_logprob": -0.16855143010616302,
+      "channel_logprob": -1.9185514450073242,
+      "input_tokens": 7581,
+      "generated_tokens": 116,
+      "action": "repeat rejected edit",
+      "appropriate": false
+    }
+  ]
+}

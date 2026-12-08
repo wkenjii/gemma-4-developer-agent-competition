@@ -1,0 +1,388 @@
+{
+  "historical": {
+    "all_pairs": {
+      "baseline_7b": {
+        "tasks": 7,
+        "solved": 2,
+        "edit_attempts": 26,
+        "schema_valid_edits": 17,
+        "applied_edits": 9,
+        "equal_nonempty_edit_arguments": 0,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 0,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          9,
+          26
+        ],
+        "edit_outcomes": {
+          "applied": 9,
+          "budget_exhausted": 0,
+          "missing_span": 8,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 9
+        },
+        "tasks_attempting_an_edit": 6,
+        "first_edit_applied_tasks": 4,
+        "tasks_with_source_modification": 5,
+        "median_prior_calls_to_source_modification": 13,
+        "logged_calls": 171,
+        "charged_calls": 148,
+        "non_edit_calls": 145,
+        "non_edit_calls_with_edit_fields": 0,
+        "prompt_tokens": 1613640,
+        "completion_tokens": 55366,
+        "total_tokens": 1669006,
+        "tokens_after_first_submission": null
+      },
+      "experiment_8_v2": {
+        "tasks": 7,
+        "solved": 2,
+        "edit_attempts": 109,
+        "schema_valid_edits": 109,
+        "applied_edits": 18,
+        "equal_nonempty_edit_arguments": 87,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 40,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 47,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          18,
+          69
+        ],
+        "edit_outcomes": {
+          "applied": 18,
+          "budget_exhausted": 40,
+          "missing_span": 3,
+          "empty_old_string": 0,
+          "ambiguous_span": 1,
+          "identical_old_new": 47,
+          "missing_required_argument": 0
+        },
+        "tasks_attempting_an_edit": 7,
+        "first_edit_applied_tasks": 6,
+        "tasks_with_source_modification": 6,
+        "median_prior_calls_to_source_modification": 2.5,
+        "logged_calls": 560,
+        "charged_calls": 163,
+        "non_edit_calls": 451,
+        "non_edit_calls_with_edit_fields": 251,
+        "prompt_tokens": 5050014,
+        "completion_tokens": 25647,
+        "total_tokens": 5075661,
+        "tokens_after_first_submission": 4645356,
+        "calls_after_first_submission": 488,
+        "model_turns": 560,
+        "multi_call_turns": 0,
+        "later_tool_turns": 553,
+        "later_tool_turns_with_recorded_message": 0,
+        "submissions_after_first_ack": 295,
+        "applied_edits_after_first_ack": 4,
+        "immediate_identical_edit_after_missing_span": 1,
+        "same_request_followups_after_missing_span": 0,
+        "post_submission_token_fraction": 0.9152218794754023
+      },
+      "experiment_9": {
+        "tasks": 7,
+        "solved": 1,
+        "edit_attempts": 313,
+        "schema_valid_edits": 313,
+        "applied_edits": 8,
+        "equal_nonempty_edit_arguments": 0,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 0,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          8,
+          162
+        ],
+        "edit_outcomes": {
+          "applied": 8,
+          "budget_exhausted": 151,
+          "missing_span": 124,
+          "empty_old_string": 29,
+          "ambiguous_span": 1,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "tasks_attempting_an_edit": 7,
+        "first_edit_applied_tasks": 2,
+        "tasks_with_source_modification": 3,
+        "median_prior_calls_to_source_modification": 2,
+        "logged_calls": 724,
+        "charged_calls": 185,
+        "non_edit_calls": 411,
+        "non_edit_calls_with_edit_fields": 161,
+        "prompt_tokens": 4974954,
+        "completion_tokens": 41899,
+        "total_tokens": 5016853,
+        "tokens_after_first_submission": 4497390,
+        "calls_after_first_submission": 638,
+        "model_turns": 560,
+        "multi_call_turns": 82,
+        "later_tool_turns": 553,
+        "later_tool_turns_with_recorded_message": 0,
+        "submissions_after_first_ack": 315,
+        "applied_edits_after_first_ack": 1,
+        "immediate_identical_edit_after_missing_span": 70,
+        "same_request_followups_after_missing_span": 17,
+        "post_submission_token_fraction": 0.8964564040445275
+      }
+    },
+    "excluding_submission_loop_pair": {
+      "baseline_7b": {
+        "tasks": 6,
+        "solved": 1,
+        "edit_attempts": 24,
+        "schema_valid_edits": 16,
+        "applied_edits": 8,
+        "equal_nonempty_edit_arguments": 0,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 0,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          8,
+          24
+        ],
+        "edit_outcomes": {
+          "applied": 8,
+          "budget_exhausted": 0,
+          "missing_span": 8,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 8
+        },
+        "tasks_attempting_an_edit": 5,
+        "first_edit_applied_tasks": 4,
+        "tasks_with_source_modification": 4,
+        "median_prior_calls_to_source_modification": 14.0,
+        "logged_calls": 150,
+        "charged_calls": 131,
+        "non_edit_calls": 126,
+        "non_edit_calls_with_edit_fields": 0,
+        "prompt_tokens": 1417438,
+        "completion_tokens": 51636,
+        "total_tokens": 1469074,
+        "tokens_after_first_submission": null
+      },
+      "experiment_8_v2": {
+        "tasks": 6,
+        "solved": 1,
+        "edit_attempts": 108,
+        "schema_valid_edits": 108,
+        "applied_edits": 17,
+        "equal_nonempty_edit_arguments": 87,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 40,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 47,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          17,
+          68
+        ],
+        "edit_outcomes": {
+          "applied": 17,
+          "budget_exhausted": 40,
+          "missing_span": 3,
+          "empty_old_string": 0,
+          "ambiguous_span": 1,
+          "identical_old_new": 47,
+          "missing_required_argument": 0
+        },
+        "tasks_attempting_an_edit": 6,
+        "first_edit_applied_tasks": 5,
+        "tasks_with_source_modification": 5,
+        "median_prior_calls_to_source_modification": 2,
+        "logged_calls": 480,
+        "charged_calls": 159,
+        "non_edit_calls": 372,
+        "non_edit_calls_with_edit_fields": 176,
+        "prompt_tokens": 4321799,
+        "completion_tokens": 24263,
+        "total_tokens": 4346062,
+        "tokens_after_first_submission": 3944294,
+        "calls_after_first_submission": 413,
+        "model_turns": 480,
+        "multi_call_turns": 0,
+        "later_tool_turns": 474,
+        "later_tool_turns_with_recorded_message": 0,
+        "submissions_after_first_ack": 221,
+        "applied_edits_after_first_ack": 4,
+        "immediate_identical_edit_after_missing_span": 1,
+        "same_request_followups_after_missing_span": 0,
+        "post_submission_token_fraction": 0.9075558517112733
+      },
+      "experiment_9": {
+        "tasks": 6,
+        "solved": 1,
+        "edit_attempts": 233,
+        "schema_valid_edits": 233,
+        "applied_edits": 8,
+        "equal_nonempty_edit_arguments": 0,
+        "equal_nonempty_argument_outcomes": {
+          "applied": 0,
+          "budget_exhausted": 0,
+          "missing_span": 0,
+          "empty_old_string": 0,
+          "ambiguous_span": 0,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "applied_per_non_budget_attempt": [
+          8,
+          147
+        ],
+        "edit_outcomes": {
+          "applied": 8,
+          "budget_exhausted": 86,
+          "missing_span": 109,
+          "empty_old_string": 29,
+          "ambiguous_span": 1,
+          "identical_old_new": 0,
+          "missing_required_argument": 0
+        },
+        "tasks_attempting_an_edit": 6,
+        "first_edit_applied_tasks": 2,
+        "tasks_with_source_modification": 3,
+        "median_prior_calls_to_source_modification": 2,
+        "logged_calls": 484,
+        "charged_calls": 155,
+        "non_edit_calls": 251,
+        "non_edit_calls_with_edit_fields": 81,
+        "prompt_tokens": 4213896,
+        "completion_tokens": 30215,
+        "total_tokens": 4244111,
+        "tokens_after_first_submission": 3728033,
+        "calls_after_first_submission": 401,
+        "model_turns": 480,
+        "multi_call_turns": 2,
+        "later_tool_turns": 474,
+        "later_tool_turns_with_recorded_message": 0,
+        "submissions_after_first_ack": 236,
+        "applied_edits_after_first_ack": 1,
+        "immediate_identical_edit_after_missing_span": 70,
+        "same_request_followups_after_missing_span": 2,
+        "post_submission_token_fraction": 0.8784013895960779
+      }
+    }
+  },
+  "fixed_context": {
+    "fixtures": [
+      {
+        "fixture": "initial",
+        "base": {
+          "opener_probability_percent": null,
+          "channel_probability_percent": 99.99213281,
+          "first_token_id": 100,
+          "action": "search",
+          "appropriate": true
+        },
+        "v2": {
+          "opener_probability_percent": 0.45720045,
+          "channel_probability_percent": 98.7278123,
+          "first_token_id": 100,
+          "action": "search",
+          "appropriate": true
+        },
+        "comparison": "tie"
+      },
+      {
+        "fixture": "after_read",
+        "base": {
+          "opener_probability_percent": 0.05489564,
+          "channel_probability_percent": 99.25361672,
+          "first_token_id": 100,
+          "action": "unfocused reread",
+          "appropriate": false
+        },
+        "v2": {
+          "opener_probability_percent": 99.90239144,
+          "channel_probability_percent": null,
+          "first_token_id": 48,
+          "action": "grounded edit",
+          "appropriate": true
+        },
+        "comparison": "improved"
+      },
+      {
+        "fixture": "after_confirmed_submit",
+        "base": {
+          "opener_probability_percent": 0.11608596,
+          "channel_probability_percent": 99.14425138,
+          "first_token_id": 100,
+          "action": "read",
+          "appropriate": false
+        },
+        "v2": {
+          "opener_probability_percent": 81.42087499,
+          "channel_probability_percent": 16.03272065,
+          "first_token_id": 48,
+          "action": "resubmit",
+          "appropriate": false
+        },
+        "comparison": "tie"
+      },
+      {
+        "fixture": "after_failed_edit",
+        "base": {
+          "opener_probability_percent": 1.09684949,
+          "channel_probability_percent": 98.73526096,
+          "first_token_id": 100,
+          "action": "reinspect source",
+          "appropriate": true
+        },
+        "v2": {
+          "opener_probability_percent": 84.48878096,
+          "channel_probability_percent": 14.68194843,
+          "first_token_id": 48,
+          "action": "repeat rejected edit",
+          "appropriate": false
+        },
+        "comparison": "regressed"
+      }
+    ],
+    "comparisons": {
+      "improved": 1,
+      "regressed": 1,
+      "tie": 2
+    }
+  },
+  "prompt_pilot": {
+    "paired_tasks": 10,
+    "baseline_solved": 0,
+    "edit_readiness_solved": 0,
+    "baseline_reported_change": 1,
+    "edit_readiness_reported_change": 1
+  }
+}

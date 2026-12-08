@@ -1,0 +1,59 @@
+{
+  "history_scan": {
+    "history_commits": 13937,
+    "discovered": 2126,
+    "excluded": 133,
+    "quarantined": 143,
+    "rejected": 1651,
+    "not_selected": 0,
+    "accepted": 199
+  },
+  "native_export": {
+    "statuses": {
+      "passed": 199
+    },
+    "exported_eligible": 199
+  },
+  "split": {
+    "counts": {
+      "train": 159,
+      "validation": 40
+    },
+    "supervised_tokens": {
+      "train": 15003,
+      "validation": 3923
+    },
+    "seed": 3407,
+    "requested_validation_fraction": 0.2,
+    "behavioral_fail_to_pass": {
+      "train": 9,
+      "validation": 3
+    },
+    "max_sequence_tokens": 2939,
+    "grouping": "within-repository source path (src/ normalized) and shared PR/issue references"
+  },
+  "source_artifacts": [
+    {
+      "workspace_relative_path": "Gemma 4 Synthetic Dataset/datasets/generation_report.json",
+      "sha256": "a036405035d132f8170a01b1e0005064e66878ca741c0fc3e41bddbc7543af8b"
+    },
+    {
+      "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase2b-native/native_summary.json",
+      "sha256": "b9aa83704843ca0ba25759044498c24a397478830632d62c31a749094839d9fc"
+    },
+    {
+      "workspace_relative_path": "Gemma 4 Synthetic Dataset/phase3a/split_report.json",
+      "sha256": "b5b59f2e8a180795546eaa2825af170ec585342c68d1456d07a471035e9611be"
+    },
+    {
+      "workspace_relative_path": "Gemma 4 Synthetic Dataset/datasets/rejected.jsonl",
+      "sha256": "d58700ff6f1cfc84e798698ae5a68e129783fca24d9d1d39c39f1bd3f38ab311"
+    }
+  ],
+  "exclusion_catalog": {
+    "published_tasks_checked": 129,
+    "manifest_sha256": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "engineering_fixtures_excluded": 1,
+    "engineering_fixture_project": "Requests"
+  }
+}
