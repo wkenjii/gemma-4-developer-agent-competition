@@ -28,7 +28,7 @@ python3 -B figures/generate_figures.py --inter-dir "$inter_dir" \
   --output-dir outputs/figures
 ```
 
-The public generator reads [evaluation metrics](../analysis/metrics.json) and [training receipts](../training/historical_runs.json). The archived PNGs are the original blog figures. The generator recalculates the displayed quantities and writes new drawings. The original script covered five figures, and the public version adds a drawing for the evaluation chain. Font, layout, and renderer differences change the image bytes.
+The generator recalculates the displayed quantities from the released metrics and training receipts. The current PNGs use the descriptive study names. The initial release commit preserves the six original blog PNGs byte for byte. The original script covered five figures and the public version adds the evaluation chain. Font, layout, and renderer differences change the image bytes. [Evaluation metrics](../analysis/metrics.json) · [Training receipts](../training/historical_runs.json) · [Original blog figures](https://github.com/wkenjii/gemma-4-developer-agent-competition/tree/866f081ad76e1a92be2b880ab91e6181223c014398efb6f79b1804fca203525b/figures)
 
 ## Build data and train with authorized inputs
 
@@ -42,7 +42,7 @@ python3 training/train_sft.py --train --data-dir "$split" \
   --model "$model_dir" --output "$new_run" --kaggle-l4
 ```
 
-The second command is the GPU fit. `--kaggle-l4` is for the historical four-L4 sharding path. Use this flag only with that topology. The active trainer and the byte-pinned Experiment 9 trainer are both provided. The [matched replay procedure](data-training.md#rebuilding-matched-training-arms) describes the frozen schedule and external freeze assets.
+The second command is the GPU fit. `--kaggle-l4` is for the historical four-L4 sharding path. Use this flag only with that topology. The active trainer and the byte-pinned trainer from the Failure-conditioned SFT study are both provided. The [matched replay procedure](data-training.md#rebuilding-matched-training-arms) describes the frozen schedule and external freeze assets.
 
 ## Serve and evaluate
 
@@ -56,11 +56,11 @@ swegemma eval --tasks "$tasks" --snapshots-dir "$snapshots" \
   --task-id "$task_id" --sandbox docker --concurrency 1
 ```
 
-This Docker smoke uses the organizer's supported interface. The historical budget and sampler records are in the [experiment index](../experiments/README.md). To run a matched adapter comparison, keep checkout, prompts, budgets, decoding and verifier fixed, record actual served weight digests, and pair results by task. A fixed-context probe instead uses identical serialized inputs and tool schemas, and compares one continuation per arm before any new tools run.
+This Docker smoke uses the organizer's supported interface. The historical budget and sampler records are in the [experiment index](../experiments/README.md). To run a matched adapter comparison, keep checkout, prompts, budgets, decoding and verifier fixed, record actual served weight digests, and pair results by task. The Fixed-context policy diagnostic uses identical serialized inputs and tool schemas and compares one continuation per arm before any new tools run.
 
 ## Release structure and verification boundaries
 
-The release checkout starts from an empty Git history and each original input stays in the research archive. `data/` holds data interfaces and validation, `training/` holds model fitting, and `evaluation/` and `analysis/` hold evidence and its reduction. A reader can inspect metrics without installing the inference or training stack. The active trainer and archived Experiment 9 trainer remain distinct because replay verifies the archived file checksum.
+The release checkout starts from an empty Git history and each original input stays in the research archive. `data/` holds data interfaces and validation, `training/` holds model fitting, and `evaluation/` and `analysis/` hold evidence and its reduction. A reader can inspect metrics without installing the inference or training stack. The active trainer and archived trainer from the Failure-conditioned SFT study remain distinct because replay verifies the archived file checksum.
 
 Public code uses explicit paths for external inputs and new outputs. The selected-release miner and matched exporter use previously reviewed source commits or paired histories. Those entry points are narrower than the historical workflows. The [implementation mapping](data-training.md#code-provenance) records what was preserved or adapted.
 

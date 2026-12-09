@@ -18,6 +18,9 @@ GRAY = "#a3adb9"
 BLUE = "#487db6"
 GREEN = "#218363"
 RED = "#c75e60"
+BASELINE_LABEL = "Single-agent baseline"
+EDIT_SFT_LABEL = "Edit-SFT"
+RECOVERY_RUN_LABEL = "Recovery-study run"
 
 
 class Card:
@@ -65,7 +68,7 @@ def evaluation_chain(runs, font):
         ("Successfully applied edits", "applied_edits", "edit_attempts"),
         ("Verified task resolution", "solved", "tasks"),
     ]
-    labels = [("Exp. 7B", GRAY), ("V2", BLUE), ("Exp. 9", GREEN)]
+    labels = [(BASELINE_LABEL, GRAY), (EDIT_SFT_LABEL, BLUE), (RECOVERY_RUN_LABEL, GREEN)]
     for group, (title, numerator, denominator) in enumerate(groups):
         y = 80 + group * 145
         card.text(28, y, title, weight="SemiBold")
@@ -73,7 +76,7 @@ def evaluation_chain(runs, font):
             center = y + 35 + index * 30
             n, den = run[numerator], run[denominator]
             card.text(28, center, label, color=MUTED, anchor="lm")
-            card.bar(105, center - 8, 530, 16, n / den, color)
+            card.bar(196, center - 8, 439, 16, n / den, color)
             card.text(772, center, f"{n / den:.1%} ({n}/{den})", size=14, anchor="rm")
     card.text(28, 529, "Historical runs used differing conditions. Task and edit denominators differ.",
               size=13, color=MUTED)
@@ -81,7 +84,7 @@ def evaluation_chain(runs, font):
 
 
 def supervision_coverage(train_examples, font):
-    card = Card(494, "The original SFT targeted one transition", font)
+    card = Card(494, "Edit-supervised SFT (Edit-SFT)", font)
     card.text(28, 62, f"{train_examples} examples ending in a source read and edit target.",
               size=14, color=MUTED)
     steps = [
@@ -107,22 +110,22 @@ def supervision_coverage(train_examples, font):
 
 
 def v2_overview(baseline, v2, font):
-    card = Card(480, "Experiment 8 v2 on seven development tasks", font)
+    card = Card(480, "Edit-SFT on seven development tasks", font)
     metrics = [
-        (28, 80, "Schema-valid edit attempts", "schema_valid_edits", "edit_attempts", True),
-        (410, 80, "Tasks with first edit applied", "first_edit_applied_tasks", "tasks", False),
+        (28, 80, "Schema-valid edit attempts", "schema_valid_edits", "edit_attempts", True, GREEN),
+        (410, 80, "Tasks with first edit applied", "first_edit_applied_tasks", "tasks", False, INK),
         (28, 183, "Median calls to first source edit",
-         "median_prior_calls_to_source_modification", None, True),
+         "median_prior_calls_to_source_modification", None, True, GREEN),
         (410, 183, "Non-edit calls with edit-only fields",
-         "non_edit_calls_with_edit_fields", "non_edit_calls", True),
+         "non_edit_calls_with_edit_fields", "non_edit_calls", True, INK),
     ]
-    for x, y, label, key, total_key, compare in metrics:
+    for x, y, label, key, total_key, compare, color in metrics:
         value = f"{v2[key]}/{v2[total_key]}" if total_key else str(v2[key])
         previous = f"{baseline[key]}/{baseline[total_key]}" if total_key else f"{baseline[key]:g}"
         card.text(x, y, label, size=14, color=MUTED)
-        card.text(x, y + 25, value, size=31, weight="SemiBold")
+        card.text(x, y + 25, value, size=31, weight="SemiBold", color=color)
         if compare:
-            card.text(x, y + 65, f"{previous} in Exp. 7B", size=12, color=MUTED)
+            card.text(x, y + 65, f"{previous} in the single-agent baseline", size=12, color=MUTED)
     for y in (165, 269, 396):
         card.line(28, y, 772, y)
     after, total = v2["tokens_after_first_submission"], v2["total_tokens"]
@@ -140,19 +143,21 @@ def v2_overview(baseline, v2, font):
 
 
 def fixed_context(fixtures, font):
-    card = Card(655, "Probability of immediately generating the tool-opener token", font)
+    card = Card(680, "Fixed-context policy diagnostic", font)
+    card.text(28, 62, "Probability of generating the tool opener as the first token",
+              size=14, color=MUTED)
     labels = {
         "initial": ("Initial", "Both searched", MUTED, 2),
-        "after_read": ("After source read", "Base reread. V2 proposed a grounded edit.", GREEN, 3),
+        "after_read": ("After source read", "Base reread. Edit-SFT proposed a grounded edit.", GREEN, 3),
         "after_confirmed_submit": ("After confirmed submission", "Both continued acting", MUTED, 3),
-        "after_failed_edit": ("After identical-string rejection", "Base reinspected. V2 repeated the edit.", RED, 2),
+        "after_failed_edit": ("After identical-string rejection", "Base reinspected. Edit-SFT repeated the edit.", RED, 2),
     }
-    for x, color, label in ((28, GRAY, "Base 31B"), (170, BLUE, "V2 LoRA")):
-        card.box((x, 68, x + 11, 79), color, radius=3)
-        card.text(x + 18, 66, label, size=14, color=MUTED)
+    for x, color, label in ((28, GRAY, "Base 31B"), (170, BLUE, EDIT_SFT_LABEL)):
+        card.box((x, 93, x + 11, 104), color, radius=3)
+        card.text(x + 18, 91, label, size=14, color=MUTED)
     for index, fixture in enumerate(fixtures):
         label, comparison, color, digits = labels[fixture["fixture"]]
-        y = 105 + index * 119
+        y = 130 + index * 119
         card.text(28, y, label, size=16, weight="SemiBold")
         for row, (arm, bar_color) in enumerate((("base", GRAY), ("v2", BLUE))):
             probability = fixture[arm]["opener_probability_percent"]
@@ -164,15 +169,15 @@ def fixed_context(fixtures, font):
                 formatted = f"{probability:.{precision}f}%"
             card.text(772, top + 6.5, formatted, size=14, anchor="rm")
         card.text(28, y + 87, comparison, size=14, color=color)
-    card.line(28, 581, 772, 581)
-    card.text(28, 595, "Eight greedy continuations across four frozen histories.", size=13, color=MUTED)
-    card.text(28, 615, "The initial base value fell outside the returned top 20.",
+    card.line(28, 606, 772, 606)
+    card.text(28, 620, "Eight greedy continuations across four frozen histories.", size=13, color=MUTED)
+    card.text(28, 640, "The initial base value fell outside the returned top 20.",
               size=13, color=MUTED)
     return card
 
 
 def recovery_supervision(training, font):
-    card = Card(544, "Matched recovery supervision", font)
+    card = Card(544, "Failure-conditioned SFT study", font)
     card.text(28, 62, "Both arms use the same target token IDs. The added histories differ.",
               size=14, color=MUTED)
     for x, title in ((28, "Clean-history control"), (412, "Recovery history")):
@@ -218,16 +223,17 @@ def failure_mix(v2, experiment9, font):
         ("Applied edits / non-budget attempts",
          [run["applied_per_non_budget_attempt"] for run in (v2, experiment9)]),
     ]
+    labels = ((EDIT_SFT_LABEL, GRAY), (RECOVERY_RUN_LABEL, BLUE))
     for index, (title, pairs) in enumerate(groups):
         y = 74 + index * 98
         card.text(28, y, title, size=16, weight="SemiBold")
-        for row, ((n, den), (label, color)) in enumerate(zip(pairs, (("V2", GRAY), ("Exp. 9", BLUE)))):
+        for row, ((n, den), (label, color)) in enumerate(zip(pairs, labels)):
             top = y + 28 + row * 27
             card.text(28, top + 8, label, size=14, color=MUTED, anchor="lm")
-            card.bar(106, top, 505, 16, n / den, color)
+            card.bar(176, top, 435, 16, n / den, color)
             card.text(772, top + 8, f"{n / den:.1%} ({n}/{den})", size=14, anchor="rm")
     card.line(28, 365, 772, 365)
-    card.text(28, 382, "Experiment 9 edit outcomes", size=18, weight="SemiBold")
+    card.text(28, 382, "Recovery-study run edit outcomes", size=18, weight="SemiBold")
     total = experiment9["edit_attempts"]
     card.text(28, 410, f"{total} generated edit attempts", size=14, color=MUTED)
     outcomes = [
@@ -250,9 +256,9 @@ def failure_mix(v2, experiment9, font):
         card.text(772, y, f"{n / total:.1%}", color=MUTED, anchor="rt")
     card.line(28, 635, 772, 635)
     rejected = v2["edit_outcomes"]["identical_old_new"]
-    card.text(28, 648, f"V2 tool-level no-op rejections: {rejected}/{v2['edit_attempts']}.",
+    card.text(28, 648, f"Edit-SFT tool-level no-op rejections: {rejected}/{v2['edit_attempts']}.",
               size=12, color=MUTED)
-    card.text(28, 666, "Exp. 9 serving digest is unverified. The matched evaluation is incomplete.",
+    card.text(28, 666, "The serving digest is unverified. The matched evaluation is incomplete.",
               size=12, color=MUTED)
     return card
 

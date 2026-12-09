@@ -4,21 +4,21 @@
 
 ## What happened
 
-| Recorded outcome | Experiment 7B | Experiment 8 v2 | Experiment 9 |
+| Recorded outcome | Single-agent baseline | Edit-SFT | Recovery-study run |
 | --- | ---: | ---: | ---: |
 | Schema-valid edit attempts | 17/26 | 109/109 | 313/313 |
 | Applied edit attempts | 9/26 | 18/109 | 8/313 |
 | Verified tasks solved | 2/7 | 2/7 | 1/7 |
 
-Experiment 8 v2 supplied every required edit argument and applied its first edit on six of seven tasks. It solved the same two tasks as Experiment 7B. Experiment 7B is a historical baseline with different prompts and tool allowances. The seven reused development tasks support a descriptive comparison. Repeated calls can dominate attempt-level rates.
+Edit-supervised SFT (Edit-SFT) supplied every required edit argument and applied its first edit on six of seven tasks. It solved the same two tasks as the Single-agent baseline. The baseline used different prompts and tool allowances. The seven reused development tasks support a descriptive comparison. Repeated calls can dominate attempt-level rates.
 
-Experiment 9 logged zero identical nonempty replacements and fewer applied edits. Both matched adapters trained, but the archive contains only one seven-task evaluation. The operator identified it as recovery, and the recorded serving alias was shared by both adapters. The effect of adding recovery history remains unmeasured.
+The Recovery-study run logged zero identical nonempty replacements and fewer applied edits. Both matched adapters from the Failure-conditioned SFT study trained. The operator identified the sole archived seven-task evaluation as recovery, and both adapters shared the recorded serving alias. The exact served adapter remains unverified, and the effect of adding recovery history remains unmeasured.
 
-![Historical counts of schema-valid calls, applied edits, and verified solves.](figures/evaluation-chain.png)
+![Schema-valid edit calls, applied edits, and verified solves for the Single-agent baseline, Edit-SFT, and the Recovery-study run.](figures/evaluation-chain.png)
 
-On four fixed contexts, V2 proposed a grounded edit after seeing the source and repeated a rejected edit after identical-string feedback. These were single next-action comparisons. The first-token loss ablation was implemented and its training gate was unmet.
+In the Fixed-context policy diagnostic, Edit-SFT proposed a grounded edit after seeing the source and repeated a rejected edit after identical-string feedback. These were single next-action comparisons on four fixed contexts. The First-token loss ablation was implemented and its training gate was unmet.
 
-![Base and V2 first-token opener probabilities on four frozen histories.](figures/fixed-context-probe.png)
+![Fixed-context policy diagnostic comparing base 31B and Edit-SFT first-token opener probabilities on four frozen histories.](figures/fixed-context-probe.png)
 
 ## Pipeline
 
@@ -34,10 +34,10 @@ The historical scan visited 13,937 commits and accepted 199 native-valid example
 | Path | Contents |
 | --- | --- |
 | [data/](data/) | Git mining, overlap screening, edit validation, split and token preparation, and an original fixture |
-| [training/](training/) | LoRA trainer, first-token mask, matched data export, and checksum-pinned Experiment 9 replay code |
-| [evaluation/](evaluation/) | Sanitized historical counts and fixed-context probe measurements |
+| [training/](training/) | LoRA trainer, first-token mask, matched data export, and checksum-pinned Failure-conditioned SFT study replay code |
+| [evaluation/](evaluation/) | Sanitized historical counts and Fixed-context policy diagnostic measurements |
 | [analysis/](analysis/) | Metric extraction and checks against committed measurements |
-| [figures/](figures/) | Six original blog figures and a regeneration script |
+| [figures/](figures/) | Six research figures and a regeneration script |
 | [tests/](tests/) | Dataset and loss-mask validation |
 | [docs/](docs/) | Evidence, reproduction, claim mapping, validation, and publication review |
 
@@ -56,14 +56,18 @@ The [reproduction guide](docs/reproduction.md) gives dataset, figure, training, 
 
 | Experiment | Status |
 | --- | --- |
-| Early baseline and prompt pilot | Qualitative audit and ten-pair pilot recorded. Neither prompt arm solved a task. |
-| 7B historical baseline | Evaluated. Seven paired development cases were assembled from two archived runs. |
-| 8 v1 | Evaluated. Adapter routing was unverified and this run is outside the main comparison. |
-| 8 v2 | Trained and evaluated. The archive records adapter checksums and routing. |
-| Fixed-context diagnostic | Eight continuations evaluated on four saved histories. |
+| Initial baseline investigation | Qualitative audit recorded. |
+| Edit-readiness prompt pilot | Ten paired cases recorded. Neither prompt arm solved a task. |
+| Starter scaffold evaluation | Evaluated separately from the main comparison. |
+| Single-agent baseline | Evaluated. Seven paired development cases were assembled from two archived runs. |
+| Preliminary SFT pilot | Evaluated. Adapter routing was unverified and this run is outside the main comparison. |
+| Edit-supervised SFT (Edit-SFT) | Trained and evaluated. The archive records adapter checksums and routing. |
+| Fixed-context policy diagnostic | Eight continuations evaluated on four saved histories. |
 | First-token loss ablation | Implemented. The gate required two distinct harmful histories and observed one. No ablation training ran. |
-| 9 clean and recovery | Both arms trained. Serving identity in the one archived evaluation remains unresolved. Matched evaluation is incomplete. |
+| Failure-conditioned SFT study | Both arms trained. Serving identity in the Recovery-study run remains unresolved. Matched evaluation is incomplete. |
 | SFT-as-Context pilot | Feasibility audited. The paired pilot is a proposal. |
+
+[Historical identifiers and experiment crosswalk](experiments/README.md#public-names-and-historical-identifiers)
 
 ## Reproducibility and next steps
 
