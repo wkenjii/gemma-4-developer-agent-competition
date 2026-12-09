@@ -28,7 +28,7 @@ python3 -B figures/generate_figures.py --inter-dir "$inter_dir" \
   --output-dir outputs/figures
 ```
 
-The generator recalculates the displayed quantities from the released metrics and training receipts. The current PNGs use the descriptive study names. The initial release commit preserves the six original blog PNGs byte for byte. The original script covered five figures and the public version adds the evaluation chain. Font, layout, and renderer differences change the image bytes. [Evaluation metrics](../analysis/metrics.json) · [Training receipts](../training/historical_runs.json) · [Original blog figures](https://github.com/wkenjii/gemma-4-developer-agent-competition/tree/866f081ad76e1a92be2b880ab91e6181223c014398efb6f79b1804fca203525b/figures)
+The generator redraws six figures from the released metrics and training receipts. The checked-in PNGs are the supplied Substack artwork, which also includes the research roadmap, scaffold comparison, starter architecture audit, and loss equation. The generator output can differ visually from the supplied artwork. The initial release commit preserves the six original blog PNGs byte for byte. [Evaluation metrics](../analysis/metrics.json) · [Training receipts](../training/historical_runs.json) · [Original blog figures](https://github.com/wkenjii/gemma-4-developer-agent-competition/tree/866f081ad76e1a92be2b880ab91e6181223c014398efb6f79b1804fca203525b/figures)
 
 ## Build data and train with authorized inputs
 

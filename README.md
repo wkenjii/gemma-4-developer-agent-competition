@@ -37,7 +37,7 @@ The historical scan visited 13,937 commits and accepted 199 native-valid example
 | [training/](training/) | LoRA trainer, first-token mask, matched data export, and checksum-pinned Failure-conditioned SFT study replay code |
 | [evaluation/](evaluation/) | Sanitized historical counts and Fixed-context policy diagnostic measurements |
 | [analysis/](analysis/) | Metric extraction and checks against committed measurements |
-| [figures/](figures/) | Six research figures and a regeneration script |
+| [figures/](figures/) | Ten Substack figures and a script that redraws six from the released evidence |
 | [tests/](tests/) | Dataset and loss-mask validation |
 | [docs/](docs/) | Evidence, reproduction, claim mapping, validation, and publication review |
 
