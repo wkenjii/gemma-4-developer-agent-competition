@@ -4,7 +4,7 @@
 
 ## What happened
 
-| Recorded outcome | Experiment 7B | Experiment 8 v2 | Experiment 9 archive |
+| Recorded outcome | Experiment 7B | Experiment 8 v2 | Experiment 9 |
 | --- | ---: | ---: | ---: |
 | Schema-valid edit attempts | 17/26 | 109/109 | 313/313 |
 | Applied edit attempts | 9/26 | 18/109 | 8/313 |
