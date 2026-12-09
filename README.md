@@ -1,6 +1,24 @@
-# Gemma 4 coding-agent post-training
+# Edit supervision and recovery in a Gemma 4 coding agent
 
 **Research companion to “I taught a coding agent to make valid edits. It still got stuck.”** This case study asks whether teaching a coding agent to construct tool calls improves what it does after a tool responds. The repository contains research code, recorded measurements, and a CPU reproduction of the public analyses. The Substack article link will be added after publication.
+
+<a id="run-the-cpu-checks" name="run-the-cpu-checks"></a>
+
+## Quick start
+
+Use Python 3.10 or newer and Git with SHA-256 repository support. The published metric check and the core tests run on CPU with the bundled files and Python’s standard library.
+
+```sh
+git clone https://github.com/wkenjii/gemma-4-developer-agent-competition.git
+cd gemma-4-developer-agent-competition
+python3 -B analysis/reproduce.py --check
+python3 -B -m unittest discover -s tests -v
+```
+
+The metric check prints `Released metrics match the reduced evidence.` The tensor test runs when PyTorch is installed. The rest of the suite runs with standard-library Python.
+
+- **Redraw the figures.** The script redraws six figures on CPU with Pillow and a local font. [Figure setup](docs/reproduction.md#redraw-the-six-figures)
+- **Train or evaluate a model.** Training uses a compatible Linux GPU environment, a Gemma 4 checkpoint, and a prepared split. Evaluation also requires separately distributed harness and task assets. [Training setup](docs/reproduction.md#build-data-and-train-with-authorized-inputs) · [Evaluation setup](docs/reproduction.md#serve-and-evaluate)
 
 ## What happened
 
@@ -41,17 +59,6 @@ The historical scan visited 13,937 commits and accepted 199 native-valid example
 | [tests/](tests/) | Dataset and loss-mask validation |
 | [docs/](docs/) | Evidence, reproduction, claim mapping, validation, and publication review |
 
-## Run the CPU checks
-
-From the repository root, use Python 3.10 or newer and Git.
-
-```sh
-python3 -B analysis/reproduce.py --check
-python3 -B -m unittest discover -s tests -v
-```
-
-The [reproduction guide](docs/reproduction.md) gives dataset, figure, training, serving, and evaluation commands, with external inputs and verification limits for each stage.
-
 ## Experiment index
 
 | Experiment | Status |
@@ -71,7 +78,7 @@ The [reproduction guide](docs/reproduction.md) gives dataset, figure, training, 
 
 ## Reproducibility and next steps
 
-Readers can recompute the public metrics and redraw the figures on CPU. Training rows, weights, raw benchmark traces, official task assets, and verifier artifacts remain external. The historical runs have not been independently rerun. Recorded thoughts describe the trace recorder's output. [Evidence and limitations](docs/evidence.md) · [Publication review](docs/publication-safety.md)
+Training rows, weights, raw benchmark traces, official task assets, and verifier artifacts remain external. The historical runs have not been independently rerun. Recorded thoughts describe the trace recorder's output. [Evidence and limitations](docs/evidence.md) · [Publication review](docs/publication-safety.md)
 
 The immediate research question is whether the two trained adapters make different decisions on the 15 frozen contexts under matched conditions. Longer-term directions include preserving parent-model capabilities, learning from policy-generated failures, and testing verifier integrity before optimizing against execution rewards.
 
